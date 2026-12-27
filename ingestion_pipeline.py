@@ -15,7 +15,6 @@ def load_documents(directory: str) -> list[Document]:
   if not os.path.exists(directory):
     raise FileNotFoundError(f"Directory {directory} does not exist")
 
-
   loader = DirectoryLoader(
     directory,
     recursive=True,
@@ -32,7 +31,7 @@ def load_documents(directory: str) -> list[Document]:
   return documents
 
 def chunk_documents(documents, chunk_size=1000, chunk_overlap=0) -> list[Document]:
-  """Chunks documents into smaller chunks with overlap"""
+  """Splits documents into smaller chunks"""
   text_splitter = CharacterTextSplitter(chunk_size=chunk_size, chunk_overlap=chunk_overlap)
   return text_splitter.split_documents(documents)
 
@@ -68,15 +67,14 @@ def create_vector_store(chunks, persist_directory="db/schema_db", batch_size=50)
 def main():
   # 1. Load documents
   documents = load_documents("docs")
+  print(f"Loaded {len(documents)} documents")
+
   # 2. Chunking the files
   chunks = chunk_documents(documents)
-  # 3. Create vector store
-  vectorstore = create_vector_store(chunks)
+  print(f"Split into {len(chunks)} chunks")
 
-  # 4. Query the vector store
-  query = "When was Tesla founded?"
-  results = vectorstore.similarity_search(query)
-  print(results)
+  # 3. Create vector store
+  create_vector_store(chunks)
 
 if __name__ == "__main__":
   main()
