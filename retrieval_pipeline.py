@@ -1,0 +1,47 @@
+import os
+from langchain_chroma import Chroma
+from langchain_core.documents import Document
+from langchain_openai import OpenAIEmbeddings
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# These must match the values used in ingestion_pipeline.py
+PERSIST_DIRECTORY = "db/schema_db"
+EMBEDDING_MODEL = "text-embedding-3-small"
+
+def load_vector_store(persist_directory: str = PERSIST_DIRECTORY) -> Chroma:
+  """Opens the vector store created by ingestion_pipeline.py"""
+  # Chroma silently creates an empty store if the folder is missing, so check first
+  if not os.path.exists(persist_directory):
+    raise FileNotFoundError(f"No vector store in {persist_directory}. Run ingestion_pipeline.py first")
+
+  vectorstore = Chroma(
+    embedding_function=OpenAIEmbeddings(model=EMBEDDING_MODEL),
+    persist_directory=persist_directory,
+    collection_metadata={"hnsw:space": "cosine"}
+  )
+
+  if not vectorstore.get(limit=1)["ids"]:
+    raise ValueError(f"Vector store in {persist_directory} is empty. Run ingestion_pipeline.py first")
+
+  return vectorstore
+
+def retrieve_documents(vectorstore: Chroma, query: str, k: int = 5) -> list[Document]:
+  """Returns the k chunks most similar to the query"""
+  retriever = vectorstore.as_retriever(search_kwargs={"k": k})
+  return retriever.invoke(query)
+
+def main():
+  query = "How much did Microsoft pay to acquire GitHub?"
+
+  vectorstore = load_vector_store()
+  relevant_docs = retrieve_documents(vectorstore, query)
+
+  print(f"User query: {query}")
+  print("--- Context ---")
+  for i, doc in enumerate(relevant_docs, 1):
+    print(f"Document {i} ({doc.metadata['source']}):\n{doc.page_content}\n")
+
+if __name__ == "__main__":
+  main()
