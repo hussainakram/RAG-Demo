@@ -8,8 +8,8 @@ know what "it" is. So the model first rewrites it, e.g. as "Who founded Nvidia?"
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
-from answer_generation import CHAT_MODEL, generate_answer
-from retrieval_pipeline import load_vector_store, retrieve_documents
+from step3_answer_generation import CHAT_MODEL, generate_answer
+from step2_retrieval_pipeline import load_vector_store, retrieve_documents
 
 REWRITE_PROMPT = """Rewrite the user's latest question as a standalone question that makes sense without the chat history.
 Replace words like "it", "they" or "that" with what they refer to in the history.

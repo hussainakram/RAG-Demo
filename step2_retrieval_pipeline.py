@@ -6,15 +6,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# These must match the values used in ingestion_pipeline.py
+# These must match the values used in step1_ingestion_pipeline.py
 PERSIST_DIRECTORY = "db/schema_db"
 EMBEDDING_MODEL = "text-embedding-3-small"
 
 def load_vector_store(persist_directory: str = PERSIST_DIRECTORY) -> Chroma:
-  """Opens the vector store created by ingestion_pipeline.py"""
+  """Opens the vector store created by step1_ingestion_pipeline.py"""
   # Chroma silently creates an empty store if the folder is missing, so check first
   if not os.path.exists(persist_directory):
-    raise FileNotFoundError(f"No vector store in {persist_directory}. Run ingestion_pipeline.py first")
+    raise FileNotFoundError(f"No vector store in {persist_directory}. Run step1_ingestion_pipeline.py first")
 
   vectorstore = Chroma(
     embedding_function=OpenAIEmbeddings(model=EMBEDDING_MODEL),
@@ -23,7 +23,7 @@ def load_vector_store(persist_directory: str = PERSIST_DIRECTORY) -> Chroma:
   )
 
   if not vectorstore.get(limit=1)["ids"]:
-    raise ValueError(f"Vector store in {persist_directory} is empty. Run ingestion_pipeline.py first")
+    raise ValueError(f"Vector store in {persist_directory} is empty. Run step1_ingestion_pipeline.py first")
 
   return vectorstore
 

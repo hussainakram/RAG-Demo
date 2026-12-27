@@ -8,7 +8,7 @@ from langchain_core.documents import Document
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
-from retrieval_pipeline import load_vector_store, retrieve_documents
+from step2_retrieval_pipeline import load_vector_store, retrieve_documents
 
 CHAT_MODEL = "gpt-6-luna"
 
