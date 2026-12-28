@@ -5,7 +5,7 @@
 ![Chroma](https://img.shields.io/badge/Vector_store-Chroma-FF6B35)
 ![OpenAI](https://img.shields.io/badge/Models-OpenAI-412991)
 
-A working Retrieval-Augmented Generation (RAG) pipeline, built one concept at a time in nine short Python files.
+A working Retrieval-Augmented Generation (RAG) pipeline, built one concept at a time in ten short Python files.
 
 Language models don't know your private documents, and they can sound confident when they're wrong. RAG addresses both: it finds the relevant passages first, then tells the model to answer from those passages or say "I don't know".
 
@@ -83,7 +83,7 @@ python step4_history_aware_generation.py
 
 ## Learning path
 
-Each file covers one idea and runs on its own. Steps 2 to 4, 8 and 9 need the vector store from step 1.
+Each file covers one idea and runs on its own. Steps 2 to 4 and 8 to 10 need the vector store from step 1.
 
 | Step | File | What you learn |
 |---|---|---|
@@ -96,6 +96,7 @@ Each file covers one idea and runs on its own. Steps 2 to 4, 8 and 9 need the ve
 | 7 | [Agentic chunking](step7_agentic_chunking.py) | Let a model decide where to split |
 | 8 | [Retrieval methods](step8_retrieval_methods.py) | Compare similarity search, a score threshold and MMR |
 | 9 | [Multi-query retrieval](step9_multi_query_retrieval.py) | Reword a question several ways to find chunks one search misses |
+| 10 | [Reciprocal rank fusion](step10_reciprocal_rank_fusion.py) | Combine several ranked lists so chunks found by many searches rise to the top |
 
 ### Which chunking method should you use?
 
