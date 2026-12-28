@@ -5,7 +5,7 @@
 ![Chroma](https://img.shields.io/badge/Vector_store-Chroma-FF6B35)
 ![OpenAI](https://img.shields.io/badge/Models-OpenAI-412991)
 
-A working Retrieval-Augmented Generation (RAG) pipeline, built one concept at a time in seven short Python files.
+A working Retrieval-Augmented Generation (RAG) pipeline, built one concept at a time in eight short Python files.
 
 Language models don't know your private documents, and they can sound confident when they're wrong. RAG addresses both: it finds the relevant passages first, then tells the model to answer from those passages or say "I don't know".
 
@@ -83,7 +83,7 @@ python step4_history_aware_generation.py
 
 ## Learning path
 
-Each file covers one idea and runs on its own. Steps 2 to 4 need the vector store from step 1.
+Each file covers one idea and runs on its own. Steps 2 to 4 and step 8 need the vector store from step 1.
 
 | Step | File | What you learn |
 |---|---|---|
@@ -94,6 +94,7 @@ Each file covers one idea and runs on its own. Steps 2 to 4 need the vector stor
 | 5 | [Character splitting](step5_character_text_splitter.py) | Compare simple and recursive splitting |
 | 6 | [Semantic chunking](step6_semantic_chunking.py) | Split where the meaning changes |
 | 7 | [Agentic chunking](step7_agentic_chunking.py) | Let a model decide where to split |
+| 8 | [Retrieval methods](step8_retrieval_methods.py) | Compare similarity search, a score threshold and MMR |
 
 ### Which chunking method should you use?
 
@@ -116,7 +117,7 @@ The chunks and questions are sent to OpenAI, so check your data policy before us
 This is a learning project, not a production system. Before relying on it, I would:
 
 - **Clean the source text.** Reference lists get indexed too, and sometimes take the place of better passages in the results.
-- **Add a relevance cutoff.** Search always returns five chunks, even for unrelated questions.
+- **Add a relevance cutoff.** The chat always retrieves five chunks, even for unrelated questions. Step 8 shows how a score threshold fixes this.
 - **Handle document updates.** Changing `docs/` currently means rebuilding the vector store.
 - **Use the recursive splitter for ingestion.** Step 1 splits by paragraph, so a few chunks exceed the target size.
 - **Measure answer quality.** A fixed set of test questions would show whether each change helps.
