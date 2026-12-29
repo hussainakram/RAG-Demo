@@ -5,7 +5,7 @@
 ![Chroma](https://img.shields.io/badge/Vector_store-Chroma-FF6B35)
 ![OpenAI](https://img.shields.io/badge/Models-OpenAI-412991)
 
-A working Retrieval-Augmented Generation (RAG) pipeline, built one concept at a time in ten short Python files.
+A working Retrieval-Augmented Generation (RAG) pipeline, built one concept at a time in eleven short Python files.
 
 Language models don't know your private documents, and they can sound confident when they're wrong. RAG addresses both: it finds the relevant passages first, then tells the model to answer from those passages or say "I don't know".
 
@@ -97,6 +97,7 @@ Each file covers one idea and runs on its own. Steps 2 to 4 and 8 to 10 need the
 | 8 | [Retrieval methods](step8_retrieval_methods.py) | Compare similarity search, a score threshold and MMR |
 | 9 | [Multi-query retrieval](step9_multi_query_retrieval.py) | Reword a question several ways to find chunks one search misses |
 | 10 | [Reciprocal rank fusion](step10_reciprocal_rank_fusion.py) | Combine several ranked lists so chunks found by many searches rise to the top |
+| 11 | [Hybrid search](step11_hybrid_search.py) | Combine search by meaning with exact keyword matching |
 
 ### Which chunking method should you use?
 
